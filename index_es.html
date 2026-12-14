@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give It a Try! Four Fitness Factors</title>
+<style>
+:root{
+  --primary:#006a42;
+  --primary-dark:#004b30;
+  --primary-light:#e7f3ee;
+  --border:#49685d;
+  --success:#126b2e;
+  --error:#b42318;
+  --text:#1f2937;
+  --focus:#111827;
+  --disabled:#4b5563;
+  --disabled-bg:#f3f4f6;
+  --pressed:#003c27;
+}
+*{box-sizing:border-box}
+html,body{width:100%;min-height:100%}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.35}
+button{font:inherit}
+main{max-width:1200px;margin:0 auto;padding:18px 26px}
+h1{color:var(--primary);font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;margin:0 0 8px}
+.lead{font-size:clamp(1rem,1.7vw,1.35rem);line-height:1.35;margin:0 0 14px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}
+.factor-list{background:var(--primary-light);border:2px solid var(--border);border-radius:14px;padding:12px}
+.factor-list h2{font-size:1.2rem;color:var(--primary-dark);margin:0 0 8px}
+.factor{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 10px;margin:7px 0;border:2px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:1rem;font-weight:700;text-align:left;cursor:pointer}
+.factor:hover:not([aria-current="true"]){background:var(--primary-light);border-color:var(--primary-dark)}
+.factor:active:not([aria-current="true"]){background:#d3e8df;border-color:var(--primary-dark)}
+.factor[aria-current="true"]{background:var(--primary);color:#fff;border-color:var(--primary-dark)}
+.factor[aria-current="true"] .factor-label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.factor[aria-current="true"]:hover{background:var(--primary-dark)}
+.factor[aria-current="true"]:active{background:var(--pressed);border-color:var(--pressed)}
+.factor.done::after{content:"✓";margin-left:auto;font-size:1.15em;font-weight:700}
+.num{display:inline-grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700}
+.factor[aria-current="true"] .num{background:#fff;color:var(--primary-dark)}
+.panel{min-width:0}
+.clue{background:var(--primary-light);border:2px solid var(--border);border-radius:12px;padding:10px 14px;font-size:clamp(1rem,1.5vw,1.2rem);margin-bottom:10px}
+.boxes{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 8px;min-height:49px}.word-group{display:inline-flex;flex-wrap:wrap;gap:5px;max-width:100%;white-space:normal}
+.box{width:38px;height:46px;border:2px solid var(--primary-dark);border-radius:5px;display:grid;place-items:center;font-size:1.45rem;font-weight:700;background:#fff;color:var(--text)}
+.word-space{width:14px;height:1px}
+.status{min-height:27px;font-size:1.05rem;font-weight:700;margin:5px 0 8px}
+.status.good{color:var(--success)}
+.status.bad{color:var(--error)}
+.instruction{margin:6px 0;font-size:1rem}
+.keyboard{display:grid;grid-template-columns:repeat(13,minmax(38px,1fr));gap:6px}
+.key,.control{min-width:44px;min-height:44px;border:2px solid var(--primary-dark);border-radius:8px;background:#fff;color:#111827;font-size:1.05rem;font-weight:700;cursor:pointer}
+.key:hover:not(:disabled),.control.secondary:hover:not(:disabled){background:var(--primary-light)}
+.key:active:not(:disabled),.control.secondary:active:not(:disabled){background:#d3e8df}
+.key:focus-visible,.control:focus-visible,.factor:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@supports not selector(:focus-visible){
+  .key:focus,.control:focus,.factor:focus{outline:3px solid var(--focus);outline-offset:3px}
+}
+.key:disabled,.control:disabled{color:var(--disabled);border-color:var(--disabled);background:var(--disabled-bg);cursor:not-allowed;opacity:1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+.control{padding:5px 14px;background:var(--primary);color:#fff}
+.control:hover:not(:disabled){background:var(--primary-dark)}
+.control:active:not(:disabled){background:var(--pressed)}
+.control.secondary{background:#fff;color:var(--primary-dark)}
+.control.secondary:active:not(:disabled){background:#d3e8df;color:var(--primary-dark)}
+.progress{margin:10px 0 0;font-size:1rem;font-weight:700}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:700px){
+  main{padding:14px 18px}
+  .layout{grid-template-columns:1fr;gap:12px}
+  .factor-list{padding:10px}
+  #factorButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .factor{margin:0}
+  .keyboard{grid-template-columns:repeat(9,minmax(40px,1fr))}
+}
+@media(max-width:560px){
+  main{padding:12px}
+  #factorButtons{grid-template-columns:1fr}
+  .keyboard{grid-template-columns:repeat(6,minmax(40px,1fr))}
+  .box{width:34px;height:42px;font-size:1.25rem}
+}
+@media(max-width:360px){
+  .boxes,.word-group{gap:4px}
+  .box{width:31px;height:40px;font-size:1.15rem}
+  .keyboard{grid-template-columns:repeat(6,minmax(38px,1fr));gap:5px}
+}
+@media(forced-colors:active){
+  .factor,.factor-list,.clue,.box,.key,.control{forced-color-adjust:auto}
+}
+</style>
+</head>
+<body>
+<main id="mainContent">
+  <h1>Give It a Try!</h1>
+  <p class="lead" id="activityInstructions">Four main factors influence your fitness. Choose a factor, then select letters to build the correct word. Use the buttons with a mouse, touch, or keyboard.</p>
+
+  <div class="layout">
+    <nav class="factor-list" aria-label="Fitness factor questions">
+      <h2>Choose a word</h2>
+      <div id="factorButtons"></div>
+    </nav>
+
+    <section class="panel" id="wordPanel" aria-labelledby="currentHeading" aria-describedby="activityInstructions">
+      <h2 id="currentHeading" class="sr-only">Factor 1 word entry</h2>
+      <div class="clue"><strong>Clue:</strong> <span id="clueText"></span></div>
+
+      <div id="boxes" class="boxes" aria-hidden="true"></div>
+      <p id="answerSummary" class="sr-only" aria-live="polite"></p>
+      <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <p class="instruction" id="keyboardInstruction"><strong>Select letters below to build the word.</strong></p>
+      <div id="keyboard" class="keyboard" role="group" aria-labelledby="keyboardInstruction"></div>
+
+      <div class="actions" role="group" aria-label="Word controls">
+        <button id="undo" class="control secondary" type="button">Undo last letter</button>
+        <button id="clear" class="control secondary" type="button">Clear word</button>
+        <button id="check" class="control" type="button">Check word</button>
+      </div>
+      <p id="progress" class="progress" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+'use strict';
+const items = [
+  { answer: 'MATURATION', clue: 'The natural process of growth and development.' },
+  { answer: 'PHYSICAL ACTIVITY', clue: 'Body movement that uses energy and helps develop fitness.' },
+  { answer: 'HEREDITY', clue: 'Characteristics passed from parents to children.' },
+  { answer: 'AGE', clue: 'The number of years a person has lived.' }
+];
+
+let current = 0;
+const entered = items.map(() => []);
+const complete = items.map(() => false);
+
+const factorButtons = document.getElementById('factorButtons');
+const boxes = document.getElementById('boxes');
+const keyboard = document.getElementById('keyboard');
+const status = document.getElementById('status');
+const clue = document.getElementById('clueText');
+const progress = document.getElementById('progress');
+const currentHeading = document.getElementById('currentHeading');
+const answerSummary = document.getElementById('answerSummary');
+const checkButton = document.getElementById('check');
+const undoButton = document.getElementById('undo');
+const clearButton = document.getElementById('clear');
+
+function answerLetters(text) {
+  return [...text].filter(character => character !== ' ');
+}
+
+function resetStatus() {
+  status.textContent = '';
+  status.className = 'status';
+}
+
+function announceEntry() {
+  const targetLength = answerLetters(items[current].answer).length;
+  const spokenLetters = entered[current].length ? entered[current].join(' ') : 'blank';
+  answerSummary.textContent = `Current entry for factor ${current + 1}: ${spokenLetters}. ${entered[current].length} of ${targetLength} letters entered.`;
+}
+
+function renderFactors() {
+  factorButtons.replaceChildren();
+  items.forEach((item, index) => {
+    const button = document.createElement('button');
+    const number = document.createElement('span');
+    const label = document.createElement('span');
+
+    button.type = 'button';
+    button.className = `factor${complete[index] ? ' done' : ''}`;
+    button.setAttribute('aria-current', index === current ? 'true' : 'false');
+    button.setAttribute('aria-controls', 'wordPanel');
+    button.setAttribute('aria-label', `Factor ${index + 1}${complete[index] ? ', completed' : ''}${index === current ? ', selected' : ''}`);
+
+    number.className = 'num';
+    number.setAttribute('aria-hidden', 'true');
+    number.textContent = String(index + 1);
+    label.className = 'factor-label';
+    label.textContent = `Factor ${index + 1}`;
+
+    button.append(number, label);
+    button.addEventListener('click', () => {
+      current = index;
+      resetStatus();
+      render();
+      const replacementButton = factorButtons.children[index];
+      if (replacementButton) replacementButton.focus({ preventScroll: true });
+    });
+    factorButtons.appendChild(button);
+  });
+}
+
+function renderBoxes() {
+  boxes.replaceChildren();
+  let enteredPosition = 0;
+  let wordGroup = document.createElement('span');
+  wordGroup.className = 'word-group';
+
+  [...items[current].answer].forEach(character => {
+    if (character === ' ') {
+      boxes.appendChild(wordGroup);
+
+      const spacer = document.createElement('span');
+      spacer.className = 'word-space';
+      boxes.appendChild(spacer);
+
+      wordGroup = document.createElement('span');
+      wordGroup.className = 'word-group';
+      return;
+    }
+
+    const box = document.createElement('span');
+    box.className = 'box';
+    box.textContent = entered[current][enteredPosition] || '';
+    wordGroup.appendChild(box);
+    enteredPosition += 1;
+  });
+
+  boxes.appendChild(wordGroup);
+  announceEntry();
+}
+
+function renderKeyboard() {
+  keyboard.replaceChildren();
+  [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].forEach(letter => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'key';
+    button.textContent = letter;
+    button.setAttribute('aria-label', `Add letter ${letter}`);
+    button.disabled = complete[current];
+    button.addEventListener('click', () => addLetter(letter));
+    keyboard.appendChild(button);
+  });
+}
+
+function addLetter(letter) {
+  const maximumLength = answerLetters(items[current].answer).length;
+  if (entered[current].length < maximumLength) {
+    entered[current].push(letter);
+    resetStatus();
+    renderBoxes();
+    updateControlStates();
+  } else {
+    status.className = 'status bad';
+    status.textContent = 'The word is full. Use Undo or Clear to make a change.';
+  }
+}
+
+function updateControlStates() {
+  checkButton.disabled = complete[current];
+  undoButton.disabled = complete[current] || entered[current].length === 0;
+  clearButton.disabled = complete[current] || entered[current].length === 0;
+}
+
+function render() {
+  clue.textContent = items[current].clue;
+  currentHeading.textContent = `Factor ${current + 1} word entry`;
+  renderFactors();
+  renderBoxes();
+  renderKeyboard();
+
+  const completedCount = complete.filter(Boolean).length;
+  progress.textContent = `Progress: ${completedCount} of ${items.length} words completed.`;
+  updateControlStates();
+}
+
+undoButton.addEventListener('click', () => {
+  entered[current].pop();
+  resetStatus();
+  render();
+});
+
+clearButton.addEventListener('click', () => {
+  entered[current] = [];
+  resetStatus();
+  render();
+});
+
+checkButton.addEventListener('click', () => {
+  const guess = entered[current].join('');
+  const answer = answerLetters(items[current].answer).join('');
+
+  if (entered[current].length < answer.length) {
+    status.className = 'status bad';
+    status.textContent = 'The word is not complete. Add more letters, then check again.';
+    return;
+  }
+
+  if (guess === answer) {
+    complete[current] = true;
+    render();
+    status.className = 'status good';
+    status.textContent = complete.every(Boolean)
+      ? 'Excellent! You completed all four fitness factors.'
+      : `Correct! This factor is ${items[current].answer}.`;
+
+    const currentFactorButton = factorButtons.children[current];
+    if (currentFactorButton) currentFactorButton.focus({ preventScroll: true });
+  } else {
+    status.className = 'status bad';
+    status.textContent = 'Not quite. Review the clue and try again.';
+  }
+});
+
+render();
+</script>
+</body>
+</html>
