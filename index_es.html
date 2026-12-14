@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-419">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Give It a Try! Four Fitness Factors</title>
+<title>Inténtalo! Cuatro factores de la aptitud física</title>
 <style>
 :root{
   --primary:#006a42;
@@ -47,7 +47,7 @@ h1{color:var(--primary);font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;marg
 .status.good{color:var(--success)}
 .status.bad{color:var(--error)}
 .instruction{margin:6px 0;font-size:1rem}
-.keyboard{display:grid;grid-template-columns:repeat(13,minmax(38px,1fr));gap:6px}
+.keyboard{display:grid;grid-template-columns:repeat(11,minmax(44px,1fr));gap:6px}
 .key,.control{min-width:44px;min-height:44px;border:2px solid var(--primary-dark);border-radius:8px;background:#fff;color:#111827;font-size:1.05rem;font-weight:700;cursor:pointer}
 .key:hover:not(:disabled),.control.secondary:hover:not(:disabled){background:var(--primary-light)}
 .key:active:not(:disabled),.control.secondary:active:not(:disabled){background:#d3e8df}
@@ -64,24 +64,27 @@ h1{color:var(--primary);font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;marg
 .control.secondary:active:not(:disabled){background:#d3e8df;color:var(--primary-dark)}
 .progress{margin:10px 0 0;font-size:1rem;font-weight:700}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(min-width:701px) and (max-width:860px){
+  .keyboard{grid-template-columns:repeat(8,minmax(44px,1fr))}
+}
 @media(max-width:700px){
   main{padding:14px 18px}
   .layout{grid-template-columns:1fr;gap:12px}
   .factor-list{padding:10px}
   #factorButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .factor{margin:0}
-  .keyboard{grid-template-columns:repeat(9,minmax(40px,1fr))}
+  .keyboard{grid-template-columns:repeat(9,minmax(44px,1fr))}
 }
 @media(max-width:560px){
   main{padding:12px}
   #factorButtons{grid-template-columns:1fr}
-  .keyboard{grid-template-columns:repeat(6,minmax(40px,1fr))}
+  .keyboard{grid-template-columns:repeat(6,minmax(44px,1fr))}
   .box{width:34px;height:42px;font-size:1.25rem}
 }
 @media(max-width:360px){
   .boxes,.word-group{gap:4px}
   .box{width:31px;height:40px;font-size:1.15rem}
-  .keyboard{grid-template-columns:repeat(6,minmax(38px,1fr));gap:5px}
+  .keyboard{grid-template-columns:repeat(6,minmax(44px,1fr));gap:5px}
 }
 @media(forced-colors:active){
   .factor,.factor-list,.clue,.box,.key,.control{forced-color-adjust:auto}
@@ -90,30 +93,30 @@ h1{color:var(--primary);font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;marg
 </head>
 <body>
 <main id="mainContent">
-  <h1>Give It a Try!</h1>
-  <p class="lead" id="activityInstructions">Four main factors influence your fitness. Choose a factor, then select letters to build the correct word. Use the buttons with a mouse, touch, or keyboard.</p>
+  <h1>Inténtalo!</h1>
+  <p class="lead" id="activityInstructions">Cuatro factores principales influyen en tu aptitud física. Elige un factor y luego selecciona las letras para formar la palabra correcta. Utiliza los botones con el ratón, la pantalla táctil o el teclado.</p>
 
   <div class="layout">
-    <nav class="factor-list" aria-label="Fitness factor questions">
-      <h2>Choose a word</h2>
+    <nav class="factor-list" aria-label="Preguntas sobre los factores de la aptitud física">
+      <h2>Elige una palabra</h2>
       <div id="factorButtons"></div>
     </nav>
 
     <section class="panel" id="wordPanel" aria-labelledby="currentHeading" aria-describedby="activityInstructions">
-      <h2 id="currentHeading" class="sr-only">Factor 1 word entry</h2>
-      <div class="clue"><strong>Clue:</strong> <span id="clueText"></span></div>
+      <h2 id="currentHeading" class="sr-only">Factor 1 entrada de palabra</h2>
+      <div class="clue"><strong>Pista:</strong> <span id="clueText"></span></div>
 
       <div id="boxes" class="boxes" aria-hidden="true"></div>
       <p id="answerSummary" class="sr-only" aria-live="polite"></p>
       <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
 
-      <p class="instruction" id="keyboardInstruction"><strong>Select letters below to build the word.</strong></p>
+      <p class="instruction" id="keyboardInstruction"><strong>Selecciona las letras a continuación para formar la palabra.</strong></p>
       <div id="keyboard" class="keyboard" role="group" aria-labelledby="keyboardInstruction"></div>
 
-      <div class="actions" role="group" aria-label="Word controls">
-        <button id="undo" class="control secondary" type="button">Undo last letter</button>
-        <button id="clear" class="control secondary" type="button">Clear word</button>
-        <button id="check" class="control" type="button">Check word</button>
+      <div class="actions" role="group" aria-label="Controles de Word">
+        <button id="undo" class="control secondary" type="button">Deshacer la última letra</button>
+        <button id="clear" class="control secondary" type="button">Borrar palabra</button>
+        <button id="check" class="control" type="button">Comprobar palabra</button>
       </div>
       <p id="progress" class="progress" aria-live="polite" aria-atomic="true"></p>
     </section>
@@ -123,10 +126,10 @@ h1{color:var(--primary);font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;marg
 <script>
 'use strict';
 const items = [
-  { answer: 'MATURATION', clue: 'The natural process of growth and development.' },
-  { answer: 'PHYSICAL ACTIVITY', clue: 'Body movement that uses energy and helps develop fitness.' },
-  { answer: 'HEREDITY', clue: 'Characteristics passed from parents to children.' },
-  { answer: 'AGE', clue: 'The number of years a person has lived.' }
+  { answer: 'MADURACIÓN', clue: 'El proceso natural de crecimiento y desarrollo.' },
+  { answer: 'ACTIVIDAD FÍSICA', clue: 'Movimiento corporal que utiliza energía y ayuda a desarrollar la aptitud física.' },
+  { answer: 'HERENCIA', clue: 'Características transmitidas de padres a hijos.' },
+  { answer: 'EDAD', clue: 'El número de años que una persona ha vivido.' }
 ];
 
 let current = 0;
@@ -146,7 +149,7 @@ const undoButton = document.getElementById('undo');
 const clearButton = document.getElementById('clear');
 
 function answerLetters(text) {
-  return [...text].filter(character => character !== ' ');
+  return [...text.normalize('NFC')].filter(character => character !== ' ');
 }
 
 function resetStatus() {
@@ -156,8 +159,8 @@ function resetStatus() {
 
 function announceEntry() {
   const targetLength = answerLetters(items[current].answer).length;
-  const spokenLetters = entered[current].length ? entered[current].join(' ') : 'blank';
-  answerSummary.textContent = `Current entry for factor ${current + 1}: ${spokenLetters}. ${entered[current].length} of ${targetLength} letters entered.`;
+  const spokenLetters = entered[current].length ? entered[current].join(' ') : 'En blanco';
+  answerSummary.textContent = `Entrada actual para el factor ${current + 1}: ${spokenLetters}. ${entered[current].length} de ${targetLength} letras introducidas.`;
 }
 
 function renderFactors() {
@@ -171,7 +174,7 @@ function renderFactors() {
     button.className = `factor${complete[index] ? ' done' : ''}`;
     button.setAttribute('aria-current', index === current ? 'true' : 'false');
     button.setAttribute('aria-controls', 'wordPanel');
-    button.setAttribute('aria-label', `Factor ${index + 1}${complete[index] ? ', completed' : ''}${index === current ? ', selected' : ''}`);
+    button.setAttribute('aria-label', `Factor ${index + 1}${complete[index] ? ', completado' : ''}${index === current ? ', seleccionado' : ''}`);
 
     number.className = 'num';
     number.setAttribute('aria-hidden', 'true');
@@ -197,7 +200,7 @@ function renderBoxes() {
   let wordGroup = document.createElement('span');
   wordGroup.className = 'word-group';
 
-  [...items[current].answer].forEach(character => {
+  [...items[current].answer.normalize('NFC')].forEach(character => {
     if (character === ' ') {
       boxes.appendChild(wordGroup);
 
@@ -223,12 +226,17 @@ function renderBoxes() {
 
 function renderKeyboard() {
   keyboard.replaceChildren();
-  [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].forEach(letter => {
+  const spokenLetter = {
+    'Á': 'Á, A con tilde', 'É': 'É, E con tilde', 'Í': 'Í, I con tilde',
+    'Ó': 'Ó, O con tilde', 'Ú': 'Ú, U con tilde', 'Ü': 'Ü, U con diéresis',
+    'Ñ': 'Ñ, eñe'
+  };
+  [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ'].forEach(letter => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'key';
     button.textContent = letter;
-    button.setAttribute('aria-label', `Add letter ${letter}`);
+    button.setAttribute('aria-label', `Agregar letra ${spokenLetter[letter] || letter}`);
     button.disabled = complete[current];
     button.addEventListener('click', () => addLetter(letter));
     keyboard.appendChild(button);
@@ -238,13 +246,13 @@ function renderKeyboard() {
 function addLetter(letter) {
   const maximumLength = answerLetters(items[current].answer).length;
   if (entered[current].length < maximumLength) {
-    entered[current].push(letter);
+    entered[current].push(letter.toLocaleUpperCase('es-419').normalize('NFC'));
     resetStatus();
     renderBoxes();
     updateControlStates();
   } else {
     status.className = 'status bad';
-    status.textContent = 'The word is full. Use Undo or Clear to make a change.';
+    status.textContent = 'La palabra está llena. Utiliza Deshacer o Borrar para realizar cambios.';
   }
 }
 
@@ -256,13 +264,13 @@ function updateControlStates() {
 
 function render() {
   clue.textContent = items[current].clue;
-  currentHeading.textContent = `Factor ${current + 1} word entry`;
+  currentHeading.textContent = `Factor ${current + 1} entrada de palabra`;
   renderFactors();
   renderBoxes();
   renderKeyboard();
 
   const completedCount = complete.filter(Boolean).length;
-  progress.textContent = `Progress: ${completedCount} of ${items.length} words completed.`;
+  progress.textContent = `Progreso: ${completedCount} de ${items.length} palabras completadas.`;
   updateControlStates();
 }
 
@@ -270,21 +278,23 @@ undoButton.addEventListener('click', () => {
   entered[current].pop();
   resetStatus();
   render();
+  if (undoButton.disabled) keyboard.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
 });
 
 clearButton.addEventListener('click', () => {
   entered[current] = [];
   resetStatus();
   render();
+  if (clearButton.disabled) keyboard.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
 });
 
 checkButton.addEventListener('click', () => {
-  const guess = entered[current].join('');
+  const guess = entered[current].join('').normalize('NFC');
   const answer = answerLetters(items[current].answer).join('');
 
   if (entered[current].length < answer.length) {
     status.className = 'status bad';
-    status.textContent = 'The word is not complete. Add more letters, then check again.';
+    status.textContent = 'La palabra no está completa. Añade más letras y vuelve a comprobar.';
     return;
   }
 
@@ -293,14 +303,14 @@ checkButton.addEventListener('click', () => {
     render();
     status.className = 'status good';
     status.textContent = complete.every(Boolean)
-      ? 'Excellent! You completed all four fitness factors.'
-      : `Correct! This factor is ${items[current].answer}.`;
+      ? '¡Excelente! Has completado los cuatro factores de la aptitud física.'
+      : `¡Correcto! Este factor es ${items[current].answer}.`;
 
     const currentFactorButton = factorButtons.children[current];
     if (currentFactorButton) currentFactorButton.focus({ preventScroll: true });
   } else {
     status.className = 'status bad';
-    status.textContent = 'Not quite. Review the clue and try again.';
+    status.textContent = 'No exactamente. Repasa la pista e inténtalo de nuevo.';
   }
 });
 
